@@ -77,7 +77,7 @@ def upload_file():  # allows the user to upload a file
   
     
     # this allows you to click on the file to download it
-    st.download_button(st.session_state["file_name"],st.session_state["file_data"],st.session_state["file_name"])(",DOWNLOAD")
+    st.download_button(st.session_state["file_name"],st.session_state["file_data"],st.session_state["file_name"])
 
 
 
