@@ -3,42 +3,61 @@ import sqlite3
 import pandas as pd
 import json
 
-#if your not running the code through streamlit community cloud
+#if your not running the code through streamlit community cloud with github do the bellow
+
+# first install streamlit on your computer by typing 
+  #pip install streamlit
+
 #to run the code you have to enter the file loction into command prompt by dragging in and typing streamlit run before it
-#(example) C:\Users\Ryanw>streamlit run "C:\Users\Ryanw\Stuff\Uni stuff\Assignmnet 2 code.py"
-def create_account():
+  #(example) streamlit run "C:\Users\Ryanw\Stuff\Uni stuff\Assignmnet 2 code.py"
+
+
+def create_account():  # allows the user to create an account
   
   user = st.text_input("create a username:")
   password = st.text_input("create a password:", type="password")
+  
   if st.button("Create account"):
+    # if the create account button is pressed it saves the users (username and password) into a file called accounts 
+    
     with open("accounts.txt", "a") as file:
       file.write(f"{user},{password}\n")
       st.session_state["current_user"] = user
+      
     st.session_state["account"] = True
     st.toast("account created")
     st.session_state["menu"] = False
     st.rerun()
 
+
  
-def login_account():
+def login_account():  # allows the user to log into an account
   
   user_check = st.text_input("enter username:")
   password_check = st.text_input("enter password:", type="password")
   if st.button("Login"):
+
+    # if the log in button is pressed it opens the accounts file and sets the username and password to a varible
     with open("accounts.txt") as file:
       for line in file:
-        user, password = line.strip().split(",")
+        user, password = line.strip().split(",") # checks each line of the file
 
         if user == user_check and password == password_check:
+          # if the password and username matches whats in the accounts file it logs you in
+          
           st.toast("login successful")
           st.session_state["current_user"] = user_check
           st.session_state["log_in"] = True
           st.session_state["menu"] = False
           st.rerun()
           return
-    st.toast("login failed")
+    
+    st.toast("login failed") # if it doesnt match this displays
+
+
+
+def upload_file():  # allows the user to upload a file
   
-def upload_file():
   uploaded_file = st.file_uploader("select the file you want to upload")
 
   if uploaded_file is None:
@@ -48,17 +67,21 @@ def upload_file():
   
   
   if uploaded_file is not None:
-
+    
+    # this saves the file name and data to a varible
     st.session_state["file_name"] = uploaded_file.name
     st.session_state["file_data"] = uploaded_file.getvalue()
     
     st.session_state["file"] = True
 
   if st.session_state.get("file"):
-    st.download_button(st.session_state["file_name"],st.session_state["file_data"],st.session_state["file_name"])
     
+    # this allows you to click on the file to download it
+    st.download_button(st.session_state["file_name"],st.session_state["file_data"],st.session_state["file_name"])
 
-def create_checklist():
+
+
+def create_checklist():  # allows the user to create a checklist
 
   if "checklists" not in st.session_state:
     st.session_state["checklists"] = []
@@ -66,19 +89,22 @@ def create_checklist():
   task = st.text_input("write task", key="checklist")
   if st.button("create checklist"):
     st.session_state["checklists"].append(f"{task}")
-
+    
+  # this seperates the tasks in "checklists" into sperate lines
   for i in range(len(st.session_state["checklists"])):
     
     st.checkbox(st.session_state["checklists"][i], key=f"checkbox_{i}")
 
 
-def create_deadlines():
+
+def create_deadlines():  # allows the user to set deadlines
    
   if st.session_state["file"] == True:
 
     if "deadlines" not in st.session_state:
       st.session_state["deadlines"] = []
-    
+
+    # this sets deadlines to an uploaded file of choice
     file_list = (st.session_state["file_name"])
     tasks = st.selectbox("select file", file_list, key="deadline_task")
     deadline = st.text_input("enter a deadline:", key="deadline")
@@ -87,7 +113,6 @@ def create_deadlines():
       
       st.write(st.session_state["deadlines"])
   
-    
     
 
 
@@ -106,14 +131,14 @@ if "menu" not in st.session_state:
     login_account()
 
 
-
+# this makes it so the user has be logged in or have created an account to continue
 if st.session_state.get("log_in") or st.session_state.get("account"):
   
   st.subheader(f"welcome, {st.session_state["current_user"]}")
 
   choice_a = st.selectbox("what would you like to do?",["upload file", "create checklist", "create deadlines"])
   
-  
+  # allows the user to pick 
   if choice_a == "upload file":
     upload_file()
   elif choice_a == "create checklist":
@@ -137,7 +162,7 @@ if "checklists" not in st.session_state:
 if "deadlines" not in st.session_state:
   st.session_state["deadlines"] = []
 
-
+# the save coding that doesnt fully work
 
 if "current_user" in st.session_state and st.button("Save"):
 
