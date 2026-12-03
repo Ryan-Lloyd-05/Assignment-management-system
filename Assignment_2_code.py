@@ -38,7 +38,7 @@ def login_account():  # allows the user to log into an account
   if st.button("Login"):
 
     # if the log in button is pressed it opens the accounts file and sets the username and password to a varible
-    with open("accounts.txt") as file:
+    with open("accounts.txt", "r") as file:
       for line in file:
         user, password = line.strip().split(",") # checks each line of the file
 
@@ -149,7 +149,7 @@ if st.session_state.get("log_in") or st.session_state.get("account"):
     create_deadlines()
 
 
-  with open("accounts.txt") as file:
+  with open("accounts.txt", "r") as file:
     for line in file:
       user, password = line.strip().split(",")
   
