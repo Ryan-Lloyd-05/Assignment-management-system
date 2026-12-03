@@ -1,4 +1,4 @@
-# assignment-management-system
+# Assignment-management-system
 
 ## 1. Project Description
 
@@ -37,7 +37,7 @@ The purpose is to allow the user to upload and organise work by adding checklist
 
 run the following command in the terminal:
 
-  streamlit run Assignmnet code 2.py
+  streamlit run Assignment_2_code 2.py
 
 The application will open in a web browser
 
@@ -63,5 +63,5 @@ The application will open in a web browser
 
 ## 8. Project Files
 
-- Assignmnet 2 code.py - Main application source code
+- Assignment_2_code.py - Main application source code
    
