@@ -73,3 +73,21 @@ The application is hosted on Streamlit Community Cloud
 
 Application link: https://assignment-management-system-i5ywzmwopaycsycanprjgx.streamlit.app/
    
+## 10. Limitations
+
+- does not store information over different sessions
+- the files can not be viewed only downloaded
+
+## 11. Future Improvements
+
+- Add a saving feature that saves everything imputed to the current account in use
+- A nicer looking UI
+- Allow files to be viewed and edited with the checklist displayed next to it
+
+## 12. Maintenance
+
+- Monitor application perfromance
+- Fix reported errors
+- Update Python libraries
+- Test new features before deployment
+- Commmit application update to GitHub
