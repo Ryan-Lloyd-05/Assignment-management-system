@@ -37,4 +37,31 @@ The purpose is to allow the user to upload and organise work by adding checklist
 
 run the following command in the terminal:
 
-  streamlit run assignmnet code 2.py
+  streamlit run Assignmnet code 2.py
+
+The application will open in a web browser
+
+## 7. How to Use the Application
+
+1. select create account or log in
+2. type a username and password for your new or existing account
+3. select the create account / log in button
+4. select upload file / create checklist / create deadline
+5. to create a deadline a file has to be uploaded first
+6. to upload a file:
+     - press upload file
+     - select a folder from your files
+7. to create a checklist:
+     - type what you want to add to a checklist
+     - press add to checklist button
+     - to add a tick to each task press the small square
+8. to create a deadline:
+     - select the file you want to add a deadline too
+     - type in the deadline
+     - press the create dealine button
+9. to save work press the save button
+
+## 8. Project Files
+
+- Assignmnet 2 code.py - Main application source code
+   
