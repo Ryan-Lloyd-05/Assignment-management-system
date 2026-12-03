@@ -64,4 +64,12 @@ The application will open in a web browser
 ## 8. Project Files
 
 - Assignment_2_code.py - Main application source code
+- requiremnts.txt - Required Python libraries
+- README.md - Project documentation
+
+## 9. Deployment
+
+The application is hosted on Streamlit Community Cloud
+
+Application link: https://assignment-management-system-i5ywzmwopaycsycanprjgx.streamlit.app/
    
