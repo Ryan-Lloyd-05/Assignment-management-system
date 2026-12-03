@@ -77,7 +77,7 @@ def upload_file():  # allows the user to upload a file
   
     
     # this allows you to click on the file to download it
-    st.download_button(st.session_state["file_name"],st.session_state["file_data"],st.session_state["file_name"])
+    st.download_button(st.session_state["file_name"],st.session_state["file_data"],st.session_state["file_name"])(",DOWNLOAD")
 
 
 
@@ -179,7 +179,7 @@ if "current_user" in st.session_state and st.button("Save"):
   """)
 
   raw_data = st.session_state["file_data"]
-  encoded_file = base64.b64encode(raw_data).decode("utf-8")
+  encoded_file = base64.b64encode(raw_data).decode("utf-8") if raw_data else""
   
   conn.execute("""
   INSERT INTO info (user_1, file_name_1, file_data_1, checklist_1, deadline_1)
