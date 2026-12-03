@@ -9,7 +9,7 @@ import json
   #pip install streamlit
 
 #to run the code you have to enter the file loction into command prompt by dragging in and typing streamlit run before it
-  #(example) streamlit run "C:\Users\Ryanw\Stuff\Uni stuff\Assignmnet 2 code.py"
+  #(example) streamlit run "C:\Users\Ryanw\Stuff\Uni stuff\Assignment_2_code.py"
 
 
 def create_account():  # allows the user to create an account
