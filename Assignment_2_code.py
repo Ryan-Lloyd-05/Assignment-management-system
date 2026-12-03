@@ -149,52 +149,52 @@ if st.session_state.get("log_in") or st.session_state.get("account"):
     create_deadlines()
 
 
-with open("accounts.txt") as file:
-  for line in file:
-    user, password = line.strip().split(",")
-
-if "file_name" not in st.session_state:
-  st.session_state["file_name"] = []
-if "file_data" not in st.session_state:
-  st.session_state["file_data"] = []
-if "checklists" not in st.session_state:
-  st.session_state["checklists"] = []
-if "deadlines" not in st.session_state:
-  st.session_state["deadlines"] = []
-
-# the save coding that doesnt fully work
-
-if "current_user" in st.session_state and st.button("Save"):
-
-  conn = sqlite3.connect("info.db")
-
-  conn.execute("""
-  CREATE TABLE IF NOT EXIST info (
-    user_1 TEXT,
-    file_name_1 TEXT,
-    file_data_1 TEXT,
-    checklist_1 TEXT,
-    deadline_1 TEXT,
-  )
-  """)
-
-  raw_data = st.session_state["file_data"]
-  encoded_file = base64.b64encode(raw_data).decode("utf-8") if raw_data else""
+  with open("accounts.txt") as file:
+    for line in file:
+      user, password = line.strip().split(",")
   
-  conn.execute("""
-  INSERT INTO info (user_1, file_name_1, file_data_1, checklist_1, deadline_1)
-  VALUES (?, ?, ?, ?, ?)
-  """, (st.session_state["current_user"], json.dumps(st.session_state["file_name"]), encoded_data, json.dumps(st.session_state["checklists"]), json.dumps(st.session_state["deadlines"])))
+  if "file_name" not in st.session_state:
+    st.session_state["file_name"] = []
+  if "file_data" not in st.session_state:
+    st.session_state["file_data"] = []
+  if "checklists" not in st.session_state:
+    st.session_state["checklists"] = []
+  if "deadlines" not in st.session_state:
+    st.session_state["deadlines"] = []
+  
+  # the save coding that doesnt fully work
+  
+  if "current_user" in st.session_state and st.button("Save"):
+  
+    conn = sqlite3.connect("info.db")
+  
+    conn.execute("""
+    CREATE TABLE IF NOT EXIST info (
+      user_1 TEXT,
+      file_name_1 TEXT,
+      file_data_1 TEXT,
+      checklist_1 TEXT,
+      deadline_1 TEXT,
+    )
+    """)
+  
+    raw_data = st.session_state["file_data"]
+    encoded_file = base64.b64encode(raw_data).decode("utf-8") if raw_data else""
     
-  conn.commit()
-    
-  data = pd.read_sql_query("SELECT * FROM info", conn)
-    
-  st.dataframe(data)
-    
-  conn.close()
-
-  st.toast("Save complete")
-
-
-
+    conn.execute("""
+    INSERT INTO info (user_1, file_name_1, file_data_1, checklist_1, deadline_1)
+    VALUES (?, ?, ?, ?, ?)
+    """, (st.session_state["current_user"], json.dumps(st.session_state["file_name"]), encoded_data, json.dumps(st.session_state["checklists"]), json.dumps(st.session_state["deadlines"])))
+      
+    conn.commit()
+      
+    data = pd.read_sql_query("SELECT * FROM info", conn)
+      
+    st.dataframe(data)
+      
+    conn.close()
+  
+    st.toast("Save complete")
+  
+  
+  
