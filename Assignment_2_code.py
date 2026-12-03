@@ -40,7 +40,7 @@ def login_account():  # allows the user to log into an account
     # if the log in button is pressed it opens the accounts file and sets the username and password to a varible
     with open("accounts.txt", "r") as file:
       for line in file:
-        user, password = line.strip().split(",") # checks each line of the file
+        user, password = line.strip()# checks each line of the file
 
         if user == user_check and password == password_check:
           # if the password and username matches whats in the accounts file it logs you in
@@ -151,7 +151,7 @@ if st.session_state.get("log_in") or st.session_state.get("account"):
 
   with open("accounts.txt", "r") as file:
     for line in file:
-      user, password = line.strip().split(",")
+      user, password = line.strip()
   
   if "file_name" not in st.session_state:
     st.session_state["file_name"] = []
